@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>CaseStock — реальные цены CS2</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #080b10;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #fff;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .live-badge {
+      background: #0e1a1a;
+      border: 1px solid #2e8b57;
+      border-radius: 60px;
+      padding: 0.5rem 1.2rem;
+      color: #b3ffb3;
+      font-size: 0.85rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.9; box-shadow: 0 0 5px rgba(46,204,113,0.2); }
+      50% { opacity: 1; box-shadow: 0 0 15px rgba(46,204,113,0.3); }
+    }
+
+    .currency-selector {
+      display: flex;
+      background: #131b24;
+      border-radius: 60px;
+      padding: 0.2rem;
+      border: 1px solid #2a3645;
+    }
+
+    .currency-btn {
+      background: transparent;
+      border: none;
+      color: #9aadc2;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .currency-btn.active {
+      background: #1f3140;
+      color: white;
+    }
+
+    .section-header {
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #f0f5ff;
+      animation: slideUp 0.5s ease;
+    }
+
+    @keyframes slideUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .top-card {
+      background: #121b24;
+      border-radius: 20px;
+      padding: 1.5rem;
+      border: 1px solid #25323e;
+      position: relative;
+      transition: 0.2s;
+      animation: cardAppear 0.5s ease;
+    }
+
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .top-card:first-child {
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      background: #16202b;
+    }
+
+    .top-medal {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .gold { color: #ffd700; }
+    .silver { color: #c0c0c0; }
+    .bronze { color: #cd7f32; }
+
+    .top-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+
+    .top-price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #d4ffb0;
+    }
+
+    .top-price-alt {
+      font-size: 0.85rem;
+      color: #9cb4d0;
+      margin-left: 6px;
+    }
+
+    .table-wrapper {
+      margin-top: 1rem;
+      background: #0f1620;
+      border-radius: 20px;
+      border: 1px solid #202c38;
+      overflow-x: auto;
+      animation: fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      padding: 1.2rem 1rem 0.8rem;
+      color: #9fb4cc;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      border-bottom: 1px solid #263542;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #1c2632;
+      transition: 0.15s;
+    }
+
+    tr:hover td {
+      background: #1a2430;
+    }
+
+    .price-main {
+      font-weight: 700;
+      color: #d0ffb0;
+      font-size: 1.1rem;
+    }
+
+    .price-alt {
+      color: #a0bcdb;
+      font-size: 0.8rem;
+      margin-left: 6px;
+    }
+
+    .steam-btn {
+      background: #1f313f;
+      padding: 0.4rem 1.1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: white;
+      text-decoration: none;
+      border: 1px solid #3a607a;
+      display: inline-block;
+      transition: 0.15s;
+    }
+
+    .steam-btn:hover {
+      background: #2a4a60;
+      border-color: #66c0f4;
+      transform: scale(1.05);
+    }
+
+    .footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #263542;
+      display: flex;
+      justify-content: space-between;
+      color: #8a9cb0;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .top-grid { grid-template-columns: 1fr; }
+      .header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ШАПКА -->
+    <div class="header">
+      <div class="logo">CaseStock</div>
+      <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <div class="live-badge" id="liveBadge">Steam live · 00:00:00</div>
+        <div class="currency-selector" id="currencySelector">
+          <button class="currency-btn active" data-curr="RUB">₽ RUB</button>
+          <button class="currency-btn" data-curr="USD">$ USD</button>
+          <button class="currency-btn" data-curr="CNY">¥ CNY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ТОП-3 КЕЙСА -->
+    <div class="section-header">Топ-3 кейса</div>
+    <div class="top-grid">
+      <div class="top-card">
+        <div class="top-medal gold">1</div>
+        <div class="top-name">Dreams & Nightmares</div>
+        <div>
+          <span class="top-price" id="price1">—</span>
+          <span class="top-price-alt" id="alt1"></span>
+        </div>
+        <a href="https://steamcommunity.com/market/listings/730/Dreams%20%26%20Nightmares%20Case" target="_blank" class="steam-btn" style="margin-top: 1rem;">Купить</a>
+      </div>
+      <div class="top-card">
+        <div class="top-medal silver">2</div>
+        <div class="top-name">Recoil Case</div>
+        <div>
+          <span class="top-price" id="price2">—</span>
+          <span class="top-price-alt" id="alt2"></span>
+        </div>
+        <a href="https://steamcommunity.com/market/listings/730/Recoil%20Case" target="_blank" class="steam-btn" style="margin-top: 1rem;">Купить</a>
+      </div>
+      <div class="top-card">
+        <div class="top-medal bronze">3</div>
+        <div class="top-name">Snakebite Case</div>
+        <div>
+          <span class="top-price" id="price3">—</span>
+          <span class="top-price-alt" id="alt3"></span>
+        </div>
+        <a href="https://steamcommunity.com/market/listings/730/Snakebite%20Case" target="_blank" class="steam-btn" style="margin-top: 1rem;">Купить</a>
+      </div>
+    </div>
+
+    <!-- ТАБЛИЦА - ТОЛЬКО 3 КЕЙСА -->
+    <div class="section-header" style="margin-top: 2.5rem;">Все кейсы</div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Кейс</th>
+            <th>Цена</th>
+            <th>USD</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 2rem; color: #a0b8d0;">
+              Загрузка реальных цен Steam...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ФУТЕР -->
+    <div class="footer">
+      <div>CaseStock · live Steam</div>
+      <div id="currencyInfo">Курсы: загрузка...</div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      "use strict";
+
+      // ========== ТОЛЬКО 3 КЕЙСА ==========
+      const CASES = [
+        { name: "Dreams & Nightmares", hash: "Dreams%20%26%20Nightmares%20Case", link: "https://steamcommunity.com/market/listings/730/Dreams%20%26%20Nightmares%20Case" },
+        { name: "Recoil Case", hash: "Recoil%20Case", link: "https://steamcommunity.com/market/listings/730/Recoil%20Case" },
+        { name: "Snakebite Case", hash: "Snakebite%20Case", link: "https://steamcommunity.com/market/listings/730/Snakebite%20Case" }
+      ];
+
+      // ========== РАБОЧИЙ ПРОКСИ ==========
+      const PROXY = 'https://api.allorigins.win/raw?url=';
+
+      let prices = {};
+      let rates = { RUB: 91.5, USD: 1, CNY: 7.25 };
+      let currentCurrency = 'RUB';
+
+      // ========== 1. ТАЙМЕР REAL TIME ==========
+      function startTimer() {
+        setInterval(() => {
+          const now = new Date();
+          const timeString = now.toLocaleTimeString('ru-RU', { 
+            hour: '2-digit', 
+            minute: '2-digit', 
+            second: '2-digit' 
+          });
+          document.getElementById('liveBadge').innerHTML = `Steam live · ${timeString}`;
+        }, 1000);
+      }
+
+      // ========== 2. ЗАГРУЗКА КУРСОВ ==========
+      async function fetchRates() {
+        try {
+          const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');
+          const data = await res.json();
+          if (data?.Valute) {
+            rates = {
+              RUB: data.Valute.USD.Value,
+              USD: 1,
+              CNY: data.Valute.CNY.Value
+            };
+            document.getElementById('currencyInfo').innerHTML = `USD: ${rates.RUB.toFixed(2)} ₽ · CNY: ${rates.CNY.toFixed(2)} ₽`;
+          }
+        } catch (e) {}
+      }
+
+      // ========== 3. ЗАГРУЗКА ЦЕНЫ ИЗ STEAM ==========
+      async function fetchSteamPrice(hash) {
+        const url = `https://steamcommunity.com/market/priceoverview/?appid=730&currency=1&market_hash_name=${hash}`;
+        try {
+          const res = await fetch(PROXY + encodeURIComponent(url));
+          const data = await res.json();
+          if (data.success) {
+            const priceStr = data.lowest_price || data.median_price || '';
+            const match = priceStr.match(/[\d.,]+/);
+            if (match) return parseFloat(match[0].replace(',', '.'));
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      // ========== 4. ЗАГРУЗКА ВСЕХ ЦЕН ==========
+      async function loadAllPrices() {
+        const promises = CASES.map(async (c) => {
+          const price = await fetchSteamPrice(c.hash);
+          if (price) prices[c.name] = price;
+        });
+        await Promise.all(promises);
+        updateUI();
+      }
+
+      // ========== 5. КОНВЕРТАЦИЯ ==========
+      function convertPrice(usd, currency) {
+        if (!usd) return null;
+        if (currency === 'USD') return usd;
+        if (currency === 'RUB') return usd * rates.RUB;
+        if (currency === 'CNY') return usd * rates.CNY;
+        return usd;
+      }
+
+      function formatPrice(price, currency) {
+        if (!price) return '—';
+        if (currency === 'RUB') return `₽ ${Math.round(price)}`;
+        if (currency === 'USD') return `$${price.toFixed(2)}`;
+        if (currency === 'CNY') return `¥ ${price.toFixed(2)}`;
+        return `$${price.toFixed(2)}`;
+      }
+
+      // ========== 6. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА ==========
+      function updateUI() {
+        // ТОП-3
+        if (prices['Dreams & Nightmares']) {
+          const usd = prices['Dreams & Nightmares'];
+          document.getElementById('price1').innerText = formatPrice(convertPrice(usd, currentCurrency), currentCurrency);
+          document.getElementById('alt1').innerText = formatPrice(usd, 'USD');
+        }
+        if (prices['Recoil Case']) {
+          const usd = prices['Recoil Case'];
+          document.getElementById('price2').innerText = formatPrice(convertPrice(usd, currentCurrency), currentCurrency);
+          document.getElementById('alt2').innerText = formatPrice(usd, 'USD');
+        }
+        if (prices['Snakebite Case']) {
+          const usd = prices['Snakebite Case'];
+          document.getElementById('price3').innerText = formatPrice(convertPrice(usd, currentCurrency), currentCurrency);
+          document.getElementById('alt3').innerText = formatPrice(usd, 'USD');
+        }
+
+        // ТАБЛИЦА - ТОЛЬКО 3 КЕЙСА
+        let html = '';
+        let loaded = 0;
+        
+        for (let c of CASES) {
+          const usd = prices[c.name];
+          if (!usd) continue;
+          loaded++;
+          html += `<tr>
+            <td>${c.name}</td>
+            <td><span class="price-main">${formatPrice(convertPrice(usd, currentCurrency), currentCurrency)}</span></td>
+            <td><span class="price-alt">${formatPrice(usd, 'USD')}</span></td>
+            <td><a href="${c.link}" target="_blank" class="steam-btn">Купить</a></td>
+          </tr>`;
+        }
+
+        if (loaded === CASES.length) {
+          document.getElementById('tableBody').innerHTML = html;
+        }
+      }
+
+      // ========== 7. ПЕРЕКЛЮЧЕНИЕ ВАЛЮТ ==========
+      function initCurrency() {
+        const buttons = document.querySelectorAll('.currency-btn');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentCurrency = btn.dataset.curr;
+            updateUI();
+          });
+        });
+      }
+
+      // ========== 8. ЗАПУСК ==========
+      async function init() {
+        initCurrency();
+        startTimer(); // Таймер пошел
+        
+        // Первичная загрузка
+        await fetchRates();
+        await loadAllPrices();
+
+        // Обновление курсов раз в 10 секунд
+        setInterval(fetchRates, 10000);
+        
+        // Обновление цен раз в 30 секунд
+        setInterval(async () => {
+          prices = {};
+          await loadAllPrices();
+        }, 30000);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
