@@ -1,471 +1,1184 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
-  <title>CaseStock — реальные цены CS2</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #080b10;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: #fff;
-      min-height: 100vh;
-      padding: 1.5rem 1rem;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GSkins Pass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    .container { max-width: 1000px; margin: 0 auto; }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+        }
 
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      animation: fadeIn 0.6s ease;
-    }
+        body {
+            background: #0c0f14;
+            font-family: 'Inter', sans-serif;
+            color: #e0e4ec;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(106, 176, 255, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(106, 176, 255, 0.02) 0%, transparent 40%);
+        }
 
-    .logo {
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: #fff;
-    }
+        .app {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 16px;
+            overflow: hidden;
+            position: relative;
+        }
 
-    .live-badge {
-      background: #0e1a1a;
-      border: 1px solid #2e8b57;
-      border-radius: 60px;
-      padding: 0.5rem 1.2rem;
-      color: #b3ffb3;
-      font-size: 0.85rem;
-      animation: pulse 2s infinite;
-    }
+        /* Шапка */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            background: rgba(18, 22, 30, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            border: 1px solid rgba(106, 176, 255, 0.15);
+            flex-shrink: 0;
+        }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 0.9; box-shadow: 0 0 5px rgba(46,204,113,0.2); }
-      50% { opacity: 1; box-shadow: 0 0 15px rgba(46,204,113,0.3); }
-    }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+        }
 
-    .currency-selector {
-      display: flex;
-      background: #131b24;
-      border-radius: 60px;
-      padding: 0.2rem;
-      border: 1px solid #2a3645;
-    }
+        .logo i {
+            font-size: 24px;
+            color: #6ab0ff;
+        }
 
-    .currency-btn {
-      background: transparent;
-      border: none;
-      color: #9aadc2;
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 0.5rem 1rem;
-      border-radius: 60px;
-      cursor: pointer;
-      transition: 0.15s;
-    }
+        .steam-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(106, 176, 255, 0.05);
+            padding: 6px 16px 6px 12px;
+            border-radius: 40px;
+            border: 1px solid rgba(106, 176, 255, 0.2);
+            cursor: pointer;
+        }
 
-    .currency-btn.active {
-      background: #1f3140;
-      color: white;
-    }
+        .steam-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 30px;
+            background: #1e2a3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #6ab0ff;
+        }
 
-    .section-header {
-      margin: 2rem 0 1rem;
-      font-weight: 600;
-      font-size: 1.3rem;
-      color: #f0f5ff;
-      animation: slideUp 0.5s ease;
-    }
+        .steam-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
 
-    @keyframes slideUp {
-      0% { opacity: 0; transform: translateY(10px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
+        /* Навигация */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 4px;
+            background: rgba(18, 22, 30, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            border: 1px solid rgba(106, 176, 255, 0.15);
+            width: fit-content;
+            margin: 0 auto;
+            flex-shrink: 0;
+        }
 
-    .top-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
+        .nav-item {
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #a0b0c0;
+            transition: 0.2s;
+        }
 
-    .top-card {
-      background: #121b24;
-      border-radius: 20px;
-      padding: 1.5rem;
-      border: 1px solid #25323e;
-      position: relative;
-      transition: 0.2s;
-      animation: cardAppear 0.5s ease;
-    }
+        .nav-item.active {
+            background: rgba(106, 176, 255, 0.1);
+            color: #6ab0ff;
+            border: 1px solid rgba(106, 176, 255, 0.2);
+        }
 
-    @keyframes cardAppear {
-      0% { opacity: 0; transform: scale(0.95); }
-      100% { opacity: 1; transform: scale(1); }
-    }
+        /* Основной контент */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 4px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
 
-    .top-card:first-child {
-      border: 1px solid rgba(255, 215, 0, 0.4);
-      background: #16202b;
-    }
+        .content::-webkit-scrollbar {
+            display: none;
+        }
 
-    .top-medal {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      font-size: 1.3rem;
-      font-weight: 700;
-    }
+        /* Пассы */
+        .pass-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 8px 0;
+        }
 
-    .gold { color: #ffd700; }
-    .silver { color: #c0c0c0; }
-    .bronze { color: #cd7f32; }
+        @media screen and (max-width: 700px) {
+            .pass-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
-    .top-name {
-      font-weight: 700;
-      font-size: 1.2rem;
-      margin: 0.5rem 0 0.8rem;
-    }
+        .pass-card {
+            background: rgba(18, 22, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(106, 176, 255, 0.15);
+            border-radius: 40px;
+            padding: 24px 20px;
+            transition: 0.2s;
+        }
 
-    .top-price {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: #d4ffb0;
-    }
+        .pass-card:hover {
+            border-color: #6ab0ff;
+            background: rgba(22, 28, 38, 0.8);
+        }
 
-    .top-price-alt {
-      font-size: 0.85rem;
-      color: #9cb4d0;
-      margin-left: 6px;
-    }
+        .pass-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
 
-    .table-wrapper {
-      margin-top: 1rem;
-      background: #0f1620;
-      border-radius: 20px;
-      border: 1px solid #202c38;
-      overflow-x: auto;
-      animation: fadeIn 0.7s ease;
-    }
+        .pass-name {
+            font-size: 22px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-    @keyframes fadeIn {
-      0% { opacity: 0; }
-      100% { opacity: 1; }
-    }
+        .pass-name i {
+            color: #6ab0ff;
+            font-size: 20px;
+        }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+        .pass-price {
+            font-size: 20px;
+            font-weight: 600;
+            color: #6ab0ff;
+        }
 
-    th {
-      text-align: left;
-      padding: 1.2rem 1rem 0.8rem;
-      color: #9fb4cc;
-      font-weight: 600;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      border-bottom: 1px solid #263542;
-    }
+        .pass-stats {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(106, 176, 255, 0.15);
+            border-bottom: 1px solid rgba(106, 176, 255, 0.15);
+        }
 
-    td {
-      padding: 1rem;
-      border-bottom: 1px solid #1c2632;
-      transition: 0.15s;
-    }
+        .stat {
+            flex: 1;
+            text-align: center;
+        }
 
-    tr:hover td {
-      background: #1a2430;
-    }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #6ab0ff;
+            margin-bottom: 4px;
+        }
 
-    .price-main {
-      font-weight: 700;
-      color: #d0ffb0;
-      font-size: 1.1rem;
-    }
+        .stat-label {
+            font-size: 11px;
+            color: #8898a8;
+        }
 
-    .price-alt {
-      color: #a0bcdb;
-      font-size: 0.8rem;
-      margin-left: 6px;
-    }
+        .buy-btn {
+            background: rgba(106, 176, 255, 0.05);
+            border: 1px solid rgba(106, 176, 255, 0.25);
+            border-radius: 40px;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            width: 100%;
+            color: #fff;
+            transition: 0.15s;
+        }
 
-    .steam-btn {
-      background: #1f313f;
-      padding: 0.4rem 1.1rem;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      color: white;
-      text-decoration: none;
-      border: 1px solid #3a607a;
-      display: inline-block;
-      transition: 0.15s;
-    }
+        .buy-btn:hover {
+            background: rgba(106, 176, 255, 0.1);
+            border-color: #6ab0ff;
+        }
 
-    .steam-btn:hover {
-      background: #2a4a60;
-      border-color: #66c0f4;
-      transform: scale(1.05);
-    }
+        .buy-btn i {
+            color: #6ab0ff;
+        }
 
-    .footer {
-      margin-top: 3rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid #263542;
-      display: flex;
-      justify-content: space-between;
-      color: #8a9cb0;
-      font-size: 0.8rem;
-      flex-wrap: wrap;
-    }
+        /* Профиль */
+        .profile-section {
+            background: rgba(18, 22, 30, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 24px;
+            border: 1px solid rgba(106, 176, 255, 0.15);
+        }
 
-    @media (max-width: 800px) {
-      .top-grid { grid-template-columns: 1fr; }
-      .header { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: #1e2a3a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #6ab0ff;
+            border: 2px solid rgba(106, 176, 255, 0.3);
+        }
+
+        .profile-info h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            font-size: 13px;
+            color: #8898a8;
+        }
+
+        .balance-large {
+            font-size: 28px;
+            font-weight: 600;
+            color: #6ab0ff;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: rgba(106, 176, 255, 0.03);
+            border: 1px solid rgba(106, 176, 255, 0.15);
+            border-radius: 30px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 22px;
+            font-weight: 600;
+            color: #6ab0ff;
+            margin-bottom: 4px;
+        }
+
+        .stat-card .label {
+            font-size: 11px;
+            color: #8898a8;
+        }
+
+        /* Инвентарь */
+        .inventory-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 16px 0 12px;
+        }
+
+        .inventory-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .inventory-item {
+            background: rgba(106, 176, 255, 0.03);
+            border: 1px solid rgba(106, 176, 255, 0.15);
+            border-radius: 24px;
+            padding: 14px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .item-name {
+            font-size: 11px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .item-price {
+            font-size: 13px;
+            font-weight: 600;
+            color: #6ab0ff;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .item-sell, .item-withdraw {
+            background: rgba(106, 176, 255, 0.08);
+            border: 1px solid rgba(106, 176, 255, 0.2);
+            border-radius: 30px;
+            padding: 5px 10px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .no-items {
+            grid-column: span 3;
+            text-align: center;
+            color: #8898a8;
+            padding: 30px;
+        }
+
+        /* Лайв-уведомления */
+        .live-notifications {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .live-item {
+            background: rgba(18, 22, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid #6ab0ff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 1px solid rgba(106, 176, 255, 0.2);
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .live-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 28px;
+            background: rgba(106, 176, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6ab0ff;
+        }
+
+        /* Модалка */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(8, 12, 18, 0.95);
+            backdrop-filter: blur(15px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 16px;
+        }
+
+        .modal {
+            background: rgba(18, 22, 30, 0.98);
+            border: 1px solid #6ab0ff;
+            border-radius: 48px;
+            padding: 28px;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 36px;
+            background: rgba(106, 176, 255, 0.08);
+            border: 1px solid rgba(106, 176, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .picks-left {
+            background: rgba(106, 176, 255, 0.08);
+            border: 1px solid #6ab0ff;
+            border-radius: 40px;
+            padding: 10px 20px;
+            display: inline-block;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        .skins-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .skin-card {
+            background: rgba(106, 176, 255, 0.03);
+            border: 1px solid rgba(106, 176, 255, 0.15);
+            border-radius: 28px;
+            padding: 14px 8px;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .skin-card.selected {
+            border: 2px solid #6ab0ff;
+            background: rgba(106, 176, 255, 0.08);
+        }
+
+        .skin-name {
+            font-size: 10px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .skin-prices {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            font-size: 10px;
+        }
+
+        .old-price {
+            color: #8898a8;
+            text-decoration: line-through;
+        }
+
+        .new-price {
+            color: #6ab0ff;
+            font-weight: 600;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #6ab0ff;
+            color: #0c0f14;
+            padding: 2px 5px;
+            border-radius: 20px;
+            font-size: 7px;
+            font-weight: 600;
+        }
+
+        .total-price {
+            text-align: right;
+            font-size: 22px;
+            font-weight: 600;
+            color: #6ab0ff;
+            margin: 16px 0;
+        }
+
+        .claim-btn {
+            background: linear-gradient(145deg, #6ab0ff, #4a8fd0);
+            border: none;
+            border-radius: 48px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            width: 100%;
+            color: #fff;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <!-- ШАПКА -->
-    <div class="header">
-      <div class="logo">CaseStock</div>
-      <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
-        <div class="live-badge" id="liveBadge">Steam live · 00:00:00</div>
-        <div class="currency-selector" id="currencySelector">
-          <button class="currency-btn active" data-curr="RUB">₽ RUB</button>
-          <button class="currency-btn" data-curr="USD">$ USD</button>
-          <button class="currency-btn" data-curr="CNY">¥ CNY</button>
+    <div class="app">
+        <!-- Шапка -->
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-gem"></i> GSkins
+            </div>
+            <div class="steam-user" id="steamLoginBtn">
+                <div class="steam-avatar"><i class="fab fa-steam"></i></div>
+                <div class="steam-name">Войти</div>
+            </div>
         </div>
-      </div>
+
+        <!-- Навигация -->
+        <div class="nav-menu">
+            <div class="nav-item active" id="navPasses">Пассы</div>
+            <div class="nav-item" id="navProfile">Профиль</div>
+        </div>
+
+        <!-- Контент -->
+        <div class="content">
+            <!-- Секция ПАССЫ -->
+            <div id="passesSection" class="section active">
+                <div class="pass-grid">
+                    <!-- Light Pass -->
+                    <div class="pass-card">
+                        <div class="pass-header">
+                            <div class="pass-name"><i class="fas fa-leaf"></i> LIGHT</div>
+                            <div class="pass-price">299 ₽</div>
+                        </div>
+                        <div class="pass-stats">
+                            <div class="stat">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">скина</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">1</div>
+                                <div class="stat-label">выбор</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">-55%</div>
+                                <div class="stat-label">скидка</div>
+                            </div>
+                        </div>
+                        <button class="buy-btn" id="buyLightBtn">
+                            <i class="fas fa-shopping-cart"></i> Купить
+                        </button>
+                    </div>
+
+                    <!-- Pro Pass -->
+                    <div class="pass-card">
+                        <div class="pass-header">
+                            <div class="pass-name"><i class="fas fa-crown"></i> PRO</div>
+                            <div class="pass-price">799 ₽</div>
+                        </div>
+                        <div class="pass-stats">
+                            <div class="stat">
+                                <div class="stat-value">7</div>
+                                <div class="stat-label">скинов</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">выбора</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">-70%</div>
+                                <div class="stat-label">скидка</div>
+                            </div>
+                        </div>
+                        <button class="buy-btn" id="buyProBtn">
+                            <i class="fas fa-shopping-cart"></i> Купить
+                        </button>
+                    </div>
+
+                    <!-- Insane Pass -->
+                    <div class="pass-card">
+                        <div class="pass-header">
+                            <div class="pass-name"><i class="fas fa-skull"></i> INSANE</div>
+                            <div class="pass-price">1,990 ₽</div>
+                        </div>
+                        <div class="pass-stats">
+                            <div class="stat">
+                                <div class="stat-value">24</div>
+                                <div class="stat-label">скина</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">6</div>
+                                <div class="stat-label">выборов</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">-85%</div>
+                                <div class="stat-label">скидка</div>
+                            </div>
+                        </div>
+                        <button class="buy-btn" id="buyInsaneBtn">
+                            <i class="fas fa-shopping-cart"></i> Купить
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Секция ПРОФИЛЬ -->
+            <div id="profileSection" class="section">
+                <div class="profile-section">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="profile-info">
+                            <h2 id="profileName">Не авторизован</h2>
+                            <p id="profileSteamID"></p>
+                        </div>
+                    </div>
+
+                    <div class="balance-large" id="balanceDisplay">0 ₽</div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="value" id="statPasses">0</div>
+                            <div class="label">пассов</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="statSkins">0</div>
+                            <div class="label">скинов</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" id="statSpent">0 ₽</div>
+                            <div class="label">потрачено</div>
+                        </div>
+                    </div>
+
+                    <div class="inventory-header">
+                        <span style="font-weight: 500;">Инвентарь</span>
+                        <span id="inventoryCount">0</span>
+                    </div>
+
+                    <div class="inventory-grid" id="inventoryGrid">
+                        <div class="no-items">Нет скинов</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Лайв-уведомления -->
+        <div class="live-notifications" id="liveNotifications"></div>
     </div>
 
-    <!-- ТОП-3 КЕЙСА -->
-    <div class="section-header">Топ-3 кейса</div>
-    <div class="top-grid">
-      <div class="top-card">
-        <div class="top-medal gold">1</div>
-        <div class="top-name">Dreams & Nightmares</div>
-        <div>
-          <span class="top-price" id="price1">—</span>
-          <span class="top-price-alt" id="alt1"></span>
+    <!-- Модалка -->
+    <div class="modal-overlay" id="passModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalPassName">LIGHT PASS</h2>
+                <div class="modal-close" id="modalClose"><i class="fas fa-times"></i></div>
+            </div>
+            
+            <div class="picks-left" id="picksLeft">Осталось выбрать: 1</div>
+            
+            <div class="skins-grid" id="skinsGrid"></div>
+
+            <div class="total-price" id="totalPrice">Итого: 0 ₽</div>
+            
+            <button class="claim-btn" id="claimBtn">
+                <i class="fas fa-check"></i> Забрать
+            </button>
         </div>
-        <a href="https://steamcommunity.com/market/listings/730/Dreams%20%26%20Nightmares%20Case" target="_blank" class="steam-btn" style="margin-top: 1rem;">Купить</a>
-      </div>
-      <div class="top-card">
-        <div class="top-medal silver">2</div>
-        <div class="top-name">Recoil Case</div>
-        <div>
-          <span class="top-price" id="price2">—</span>
-          <span class="top-price-alt" id="alt2"></span>
-        </div>
-        <a href="https://steamcommunity.com/market/listings/730/Recoil%20Case" target="_blank" class="steam-btn" style="margin-top: 1rem;">Купить</a>
-      </div>
-      <div class="top-card">
-        <div class="top-medal bronze">3</div>
-        <div class="top-name">Snakebite Case</div>
-        <div>
-          <span class="top-price" id="price3">—</span>
-          <span class="top-price-alt" id="alt3"></span>
-        </div>
-        <a href="https://steamcommunity.com/market/listings/730/Snakebite%20Case" target="_blank" class="steam-btn" style="margin-top: 1rem;">Купить</a>
-      </div>
     </div>
 
-    <!-- ТАБЛИЦА - ТОЛЬКО 3 КЕЙСА -->
-    <div class="section-header" style="margin-top: 2.5rem;">Все кейсы</div>
-    <div class="table-wrapper">
-      <table>
-        <thead>
-          <tr>
-            <th>Кейс</th>
-            <th>Цена</th>
-            <th>USD</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <tr>
-            <td colspan="4" style="text-align: center; padding: 2rem; color: #a0b8d0;">
-              Загрузка реальных цен Steam...
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- ФУТЕР -->
-    <div class="footer">
-      <div>CaseStock · live Steam</div>
-      <div id="currencyInfo">Курсы: загрузка...</div>
-    </div>
-  </div>
-
-  <script>
-    (function() {
-      "use strict";
-
-      // ========== ТОЛЬКО 3 КЕЙСА ==========
-      const CASES = [
-        { name: "Dreams & Nightmares", hash: "Dreams%20%26%20Nightmares%20Case", link: "https://steamcommunity.com/market/listings/730/Dreams%20%26%20Nightmares%20Case" },
-        { name: "Recoil Case", hash: "Recoil%20Case", link: "https://steamcommunity.com/market/listings/730/Recoil%20Case" },
-        { name: "Snakebite Case", hash: "Snakebite%20Case", link: "https://steamcommunity.com/market/listings/730/Snakebite%20Case" }
-      ];
-
-      // ========== РАБОЧИЙ ПРОКСИ ==========
-      const PROXY = 'https://api.allorigins.win/raw?url=';
-
-      let prices = {};
-      let rates = { RUB: 91.5, USD: 1, CNY: 7.25 };
-      let currentCurrency = 'RUB';
-
-      // ========== 1. ТАЙМЕР REAL TIME ==========
-      function startTimer() {
-        setInterval(() => {
-          const now = new Date();
-          const timeString = now.toLocaleTimeString('ru-RU', { 
-            hour: '2-digit', 
-            minute: '2-digit', 
-            second: '2-digit' 
-          });
-          document.getElementById('liveBadge').innerHTML = `Steam live · ${timeString}`;
-        }, 1000);
-      }
-
-      // ========== 2. ЗАГРУЗКА КУРСОВ ==========
-      async function fetchRates() {
-        try {
-          const res = await fetch('https://www.cbr-xml-daily.ru/daily_json.js');
-          const data = await res.json();
-          if (data?.Valute) {
-            rates = {
-              RUB: data.Valute.USD.Value,
-              USD: 1,
-              CNY: data.Valute.CNY.Value
+    <script>
+        (function() {
+            // Баланс
+            let rubBalance = 15750;
+            
+            // Инвентарь
+            let inventory = {
+                passes: [],
+                skins: []
             };
-            document.getElementById('currencyInfo').innerHTML = `USD: ${rates.RUB.toFixed(2)} ₽ · CNY: ${rates.CNY.toFixed(2)} ₽`;
-          }
-        } catch (e) {}
-      }
 
-      // ========== 3. ЗАГРУЗКА ЦЕНЫ ИЗ STEAM ==========
-      async function fetchSteamPrice(hash) {
-        const url = `https://steamcommunity.com/market/priceoverview/?appid=730&currency=1&market_hash_name=${hash}`;
-        try {
-          const res = await fetch(PROXY + encodeURIComponent(url));
-          const data = await res.json();
-          if (data.success) {
-            const priceStr = data.lowest_price || data.median_price || '';
-            const match = priceStr.match(/[\d.,]+/);
-            if (match) return parseFloat(match[0].replace(',', '.'));
-          }
-        } catch (e) {}
-        return null;
-      }
+            // Активный пасс
+            let activePass = null;
+            let currentOffers = [];
+            let maxPicks = 0;
+            let selectedIndices = new Set();
+            let passPrice = 0;
 
-      // ========== 4. ЗАГРУЗКА ВСЕХ ЦЕН ==========
-      async function loadAllPrices() {
-        const promises = CASES.map(async (c) => {
-          const price = await fetchSteamPrice(c.hash);
-          if (price) prices[c.name] = price;
-        });
-        await Promise.all(promises);
-        updateUI();
-      }
+            // Статистика
+            let stats = {
+                passes: 0,
+                skins: 0,
+                spent: 0
+            };
 
-      // ========== 5. КОНВЕРТАЦИЯ ==========
-      function convertPrice(usd, currency) {
-        if (!usd) return null;
-        if (currency === 'USD') return usd;
-        if (currency === 'RUB') return usd * rates.RUB;
-        if (currency === 'CNY') return usd * rates.CNY;
-        return usd;
-      }
+            let isLoggedIn = false;
 
-      function formatPrice(price, currency) {
-        if (!price) return '—';
-        if (currency === 'RUB') return `₽ ${Math.round(price)}`;
-        if (currency === 'USD') return `$${price.toFixed(2)}`;
-        if (currency === 'CNY') return `¥ ${price.toFixed(2)}`;
-        return `$${price.toFixed(2)}`;
-      }
+            // Скины
+            const skins = {
+                common: [
+                    { name: 'AK-47 | Bloodsport', price: 410, fakePrice: 1200 },
+                    { name: 'M4A1-S | Mecha', price: 1250, fakePrice: 3500 },
+                    { name: 'USP-S | Kill Confirmed', price: 390, fakePrice: 1100 },
+                    { name: 'Glock-18 | Water', price: 280, fakePrice: 800 },
+                    { name: 'Desert Eagle | Cobalt', price: 550, fakePrice: 1500 },
+                    { name: 'MP9 | Wild Lily', price: 210, fakePrice: 600 }
+                ],
+                rare: [
+                    { name: 'M9 Bayonet | Autotronic', price: 3800, fakePrice: 10000 },
+                    { name: 'Butterfly Knife | Forest', price: 9200, fakePrice: 28000 },
+                    { name: 'AK-47 | Gold Arabesque', price: 4300, fakePrice: 13000 },
+                    { name: 'M4A4 | The Emperor', price: 1800, fakePrice: 5000 }
+                ],
+                legendary: [
+                    { name: 'AWP | Dragon Lore', price: 8200, fakePrice: 25000 },
+                    { name: 'AWP | Gungnir', price: 7200, fakePrice: 22000 },
+                    { name: 'Karambit | Doppler', price: 12400, fakePrice: 35000 }
+                ]
+            };
 
-      // ========== 6. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА ==========
-      function updateUI() {
-        // ТОП-3
-        if (prices['Dreams & Nightmares']) {
-          const usd = prices['Dreams & Nightmares'];
-          document.getElementById('price1').innerText = formatPrice(convertPrice(usd, currentCurrency), currentCurrency);
-          document.getElementById('alt1').innerText = formatPrice(usd, 'USD');
-        }
-        if (prices['Recoil Case']) {
-          const usd = prices['Recoil Case'];
-          document.getElementById('price2').innerText = formatPrice(convertPrice(usd, currentCurrency), currentCurrency);
-          document.getElementById('alt2').innerText = formatPrice(usd, 'USD');
-        }
-        if (prices['Snakebite Case']) {
-          const usd = prices['Snakebite Case'];
-          document.getElementById('price3').innerText = formatPrice(convertPrice(usd, currentCurrency), currentCurrency);
-          document.getElementById('alt3').innerText = formatPrice(usd, 'USD');
-        }
+            // Имена для лайв-генерации
+            const users = ['St4rK', 'FaZe', 'NiKo', 's1mple', 'zywoo', 'dev1ce', 'elige', 'twistzz', 'ropz', 'frozen'];
+            const passTypes = ['LIGHT', 'PRO', 'INSANE'];
 
-        // ТАБЛИЦА - ТОЛЬКО 3 КЕЙСА
-        let html = '';
-        let loaded = 0;
-        
-        for (let c of CASES) {
-          const usd = prices[c.name];
-          if (!usd) continue;
-          loaded++;
-          html += `<tr>
-            <td>${c.name}</td>
-            <td><span class="price-main">${formatPrice(convertPrice(usd, currentCurrency), currentCurrency)}</span></td>
-            <td><span class="price-alt">${formatPrice(usd, 'USD')}</span></td>
-            <td><a href="${c.link}" target="_blank" class="steam-btn">Купить</a></td>
-          </tr>`;
-        }
+            // Элементы
+            const steamLoginBtn = document.getElementById('steamLoginBtn');
+            const navPasses = document.getElementById('navPasses');
+            const navProfile = document.getElementById('navProfile');
+            const passesSection = document.getElementById('passesSection');
+            const profileSection = document.getElementById('profileSection');
+            const modal = document.getElementById('passModal');
+            const modalClose = document.getElementById('modalClose');
+            const claimBtn = document.getElementById('claimBtn');
+            const buyLightBtn = document.getElementById('buyLightBtn');
+            const buyProBtn = document.getElementById('buyProBtn');
+            const buyInsaneBtn = document.getElementById('buyInsaneBtn');
+            const liveContainer = document.getElementById('liveNotifications');
 
-        if (loaded === CASES.length) {
-          document.getElementById('tableBody').innerHTML = html;
-        }
-      }
+            // Лайв-генерация
+            function addLiveNotification() {
+                const type = Math.random() > 0.5 ? 'pass' : 'skin';
+                const user = users[Math.floor(Math.random() * users.length)];
+                
+                let icon, text;
+                
+                if (type === 'pass') {
+                    const pass = passTypes[Math.floor(Math.random() * passTypes.length)];
+                    icon = '<i class="fas fa-ticket-alt"></i>';
+                    text = `${user} купил ${pass} PASS`;
+                } else {
+                    const skinType = ['common', 'rare', 'legendary'][Math.floor(Math.random() * 3)];
+                    const skinArray = skins[skinType];
+                    const skin = skinArray[Math.floor(Math.random() * skinArray.length)];
+                    icon = '<i class="fas fa-gun"></i>';
+                    text = `${user} получил ${skin.name}`;
+                }
 
-      // ========== 7. ПЕРЕКЛЮЧЕНИЕ ВАЛЮТ ==========
-      function initCurrency() {
-        const buttons = document.querySelectorAll('.currency-btn');
-        buttons.forEach(btn => {
-          btn.addEventListener('click', () => {
-            buttons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            currentCurrency = btn.dataset.curr;
-            updateUI();
-          });
-        });
-      }
+                const notif = document.createElement('div');
+                notif.className = 'live-item';
+                notif.innerHTML = `
+                    <div class="live-icon">${icon}</div>
+                    <div>${text}</div>
+                `;
 
-      // ========== 8. ЗАПУСК ==========
-      async function init() {
-        initCurrency();
-        startTimer(); // Таймер пошел
-        
-        // Первичная загрузка
-        await fetchRates();
-        await loadAllPrices();
+                liveContainer.appendChild(notif);
 
-        // Обновление курсов раз в 10 секунд
-        setInterval(fetchRates, 10000);
-        
-        // Обновление цен раз в 30 секунд
-        setInterval(async () => {
-          prices = {};
-          await loadAllPrices();
-        }, 30000);
-      }
+                setTimeout(() => {
+                    notif.style.animation = 'slideIn 0.3s reverse';
+                    setTimeout(() => notif.remove(), 300);
+                }, 4000);
+            }
 
-      init();
-    })();
-  </script>
+            // Запускаем лайв-генерацию
+            setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    addLiveNotification();
+                }
+            }, 3000 + Math.random() * 2000);
+
+            // Тост (простой, без лишнего)
+            function showToast(text) {
+                const notif = document.createElement('div');
+                notif.className = 'live-item';
+                notif.innerHTML = `
+                    <div class="live-icon"><i class="fas fa-info-circle"></i></div>
+                    <div>${text}</div>
+                `;
+                liveContainer.appendChild(notif);
+                setTimeout(() => notif.remove(), 3000);
+            }
+
+            // Проверка входа
+            function checkLogin() {
+                if (!isLoggedIn) {
+                    showToast('Войдите через Steam');
+                    return false;
+                }
+                return true;
+            }
+
+            // Обновление UI после входа
+            function updateUIAfterLogin() {
+                document.getElementById('profileName').innerText = 'CS2_PLAYER';
+                document.getElementById('profileSteamID').innerHTML = '<i class="fab fa-steam"></i> 76561198012345678';
+                
+                steamLoginBtn.innerHTML = `
+                    <div class="steam-avatar"><i class="fab fa-steam"></i></div>
+                    <div class="steam-name">CS2_PLAYER</div>
+                `;
+                
+                updateBalance();
+                updateStats();
+            }
+
+            // Обновление баланса
+            function updateBalance() {
+                document.getElementById('balanceDisplay').innerText = rubBalance.toLocaleString() + ' ₽';
+            }
+
+            // Обновление статистики
+            function updateStats() {
+                document.getElementById('statPasses').innerText = stats.passes;
+                document.getElementById('statSkins').innerText = stats.skins;
+                document.getElementById('statSpent').innerText = stats.spent.toLocaleString() + ' ₽';
+                document.getElementById('inventoryCount').innerText = inventory.skins.length + ' предметов';
+            }
+
+            // Рендер инвентаря
+            function renderInventory() {
+                const grid = document.getElementById('inventoryGrid');
+                
+                if (inventory.skins.length === 0) {
+                    grid.innerHTML = '<div class="no-items">Нет скинов</div>';
+                    return;
+                }
+
+                let html = '';
+                inventory.skins.forEach((skin, index) => {
+                    html += `
+                        <div class="inventory-item">
+                            <div class="item-name">${skin.name}</div>
+                            <div class="item-price">${skin.price} ₽</div>
+                            <div class="item-actions">
+                                <div class="item-sell" data-index="${index}"><i class="fas fa-coins"></i> Продать</div>
+                                <div class="item-withdraw" data-index="${index}"><i class="fas fa-download"></i> Вывести</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                grid.innerHTML = html;
+
+                document.querySelectorAll('.item-sell').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (!checkLogin()) return;
+                        const index = parseInt(btn.dataset.index);
+                        const skin = inventory.skins[index];
+                        const sellPrice = Math.floor(skin.price * 0.7);
+                        
+                        rubBalance += sellPrice;
+                        inventory.skins.splice(index, 1);
+                        stats.skins--;
+                        
+                        updateBalance();
+                        renderInventory();
+                        updateStats();
+                        showToast(`Продано за ${sellPrice} ₽`);
+                    });
+                });
+
+                document.querySelectorAll('.item-withdraw').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (!checkLogin()) return;
+                        const index = parseInt(btn.dataset.index);
+                        
+                        inventory.skins.splice(index, 1);
+                        stats.skins--;
+                        
+                        renderInventory();
+                        updateStats();
+                        showToast(`Скин выведен`);
+                    });
+                });
+            }
+
+            // Генерация предложений
+            function generateOffers(passType) {
+                let pool = [];
+                let discountRange = { min: 50, max: 70 };
+
+                switch(passType) {
+                    case 'light':
+                        pool = skins.common;
+                        discountRange = { min: 50, max: 70 };
+                        break;
+                    case 'pro':
+                        pool = [...skins.common, ...skins.rare];
+                        discountRange = { min: 60, max: 80 };
+                        break;
+                    case 'insane':
+                        pool = [...skins.common, ...skins.rare, ...skins.legendary];
+                        discountRange = { min: 70, max: 95 };
+                        break;
+                }
+
+                const count = passType === 'light' ? 3 : passType === 'pro' ? 7 : 24;
+                const offers = [];
+
+                for (let i = 0; i < count; i++) {
+                    const randomSkin = pool[Math.floor(Math.random() * pool.length)];
+                    const discount = Math.floor(Math.random() * (discountRange.max - discountRange.min) + discountRange.min);
+                    const discountedPrice = Math.floor(randomSkin.fakePrice * (100 - discount) / 100);
+                    
+                    offers.push({
+                        ...randomSkin,
+                        discount: discount,
+                        discountedPrice: discountedPrice,
+                        fakePrice: randomSkin.fakePrice
+                    });
+                }
+                return offers;
+            }
+
+            // Покупка пасса
+            function buyPass(passType, price, name, picksCount) {
+                if (!checkLogin()) return;
+                if (rubBalance < price) {
+                    showToast(`Недостаточно средств`);
+                    return;
+                }
+
+                rubBalance -= price;
+                stats.spent += price;
+                activePass = passType;
+                maxPicks = picksCount;
+                passPrice = price;
+                selectedIndices.clear();
+                currentOffers = generateOffers(passType);
+                
+                updateBalance();
+                updateStats();
+                
+                document.getElementById('modalPassName').innerText = name + ' PASS';
+                document.getElementById('picksLeft').innerText = `Осталось выбрать: ${maxPicks}`;
+                renderModalOffers();
+                modal.style.display = 'flex';
+                
+                showToast(`ПАСС ${name} куплен`);
+            }
+
+            // Рендер модалки
+            function renderModalOffers() {
+                let html = '';
+                currentOffers.forEach((skin, index) => {
+                    const isSelected = selectedIndices.has(index);
+                    html += `
+                        <div class="skin-card ${isSelected ? 'selected' : ''}" data-index="${index}">
+                            <div class="discount-badge">-${skin.discount}%</div>
+                            <div class="skin-name">${skin.name}</div>
+                            <div class="skin-prices">
+                                <span class="old-price">${skin.fakePrice}₽</span>
+                                <span class="new-price">${skin.discountedPrice}₽</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('skinsGrid').innerHTML = html;
+
+                let total = 0;
+                selectedIndices.forEach(index => {
+                    total += currentOffers[index].discountedPrice;
+                });
+                document.getElementById('totalPrice').innerText = `Итого: ${total} ₽`;
+
+                document.querySelectorAll('.skin-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const index = parseInt(card.dataset.index);
+                        toggleSelect(index);
+                    });
+                });
+            }
+
+            function toggleSelect(index) {
+                if (selectedIndices.has(index)) {
+                    selectedIndices.delete(index);
+                } else {
+                    if (selectedIndices.size >= maxPicks) {
+                        showToast(`Максимум ${maxPicks} скинов`);
+                        return;
+                    }
+                    selectedIndices.add(index);
+                }
+                renderModalOffers();
+            }
+
+            function claimSelected() {
+                if (selectedIndices.size === 0) {
+                    showToast('Выберите скины');
+                    return;
+                }
+
+                let totalCost = 0;
+                const selectedSkins = [];
+                selectedIndices.forEach(index => {
+                    totalCost += currentOffers[index].discountedPrice;
+                    selectedSkins.push(currentOffers[index]);
+                });
+
+                if (rubBalance < totalCost) {
+                    showToast(`Недостаточно средств`);
+                    return;
+                }
+
+                rubBalance -= totalCost;
+                stats.spent += totalCost;
+                
+                selectedSkins.forEach(skin => {
+                    inventory.skins.push({
+                        name: skin.name,
+                        price: skin.discountedPrice
+                    });
+                });
+
+                stats.passes++;
+                stats.skins += selectedSkins.length;
+                
+                selectedIndices.clear();
+                activePass = null;
+                
+                updateBalance();
+                updateStats();
+                renderInventory();
+                modal.style.display = 'none';
+                
+                showToast(`+${selectedSkins.length} скинов`);
+            }
+
+            // Обработчики
+            steamLoginBtn.addEventListener('click', () => {
+                isLoggedIn = true;
+                updateUIAfterLogin();
+                showToast('Добро пожаловать');
+            });
+
+            buyLightBtn.addEventListener('click', () => buyPass('light', 299, 'LIGHT', 1));
+            buyProBtn.addEventListener('click', () => buyPass('pro', 799, 'PRO', 3));
+            buyInsaneBtn.addEventListener('click', () => buyPass('insane', 1990, 'INSANE', 6));
+
+            navPasses.addEventListener('click', () => {
+                navPasses.classList.add('active');
+                navProfile.classList.remove('active');
+                passesSection.classList.add('active');
+                profileSection.classList.remove('active');
+            });
+
+            navProfile.addEventListener('click', () => {
+                navProfile.classList.add('active');
+                navPasses.classList.remove('active');
+                profileSection.classList.add('active');
+                passesSection.classList.remove('active');
+            });
+
+            modalClose.addEventListener('click', () => {
+                if (activePass) {
+                    rubBalance += passPrice;
+                    stats.spent -= passPrice;
+                    updateBalance();
+                    updateStats();
+                }
+                activePass = null;
+                selectedIndices.clear();
+                modal.style.display = 'none';
+            });
+
+            claimBtn.addEventListener('click', claimSelected);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    if (activePass) {
+                        rubBalance += passPrice;
+                        stats.spent -= passPrice;
+                        updateBalance();
+                        updateStats();
+                    }
+                    activePass = null;
+                    selectedIndices.clear();
+                    modal.style.display = 'none';
+                }
+            });
+
+            // Инициализация
+            renderInventory();
+            updateStats();
+            updateBalance();
+        })();
+    </script>
 </body>
 </html>
